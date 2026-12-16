@@ -25,8 +25,6 @@ Not on crates.io yet. Use a git dependency:
 vcr = { git = "https://github.com/Bindles/vcr" }
 ```
 
-Not on crates.io yet. Use a path dependency:
-
 Zero dependencies.
 
 ## Quick start
