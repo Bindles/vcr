@@ -1,0 +1,13 @@
+[package]
+name = "vcr"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT"
+authors = ["Bindles"]
+description = "HTTP record and replay shaped like the vcr gem: cassettes, request matchers, record modes and header filtering."
+repository = "https://github.com/Bindles/vcr"
+homepage = "https://bindles-rust-ports-7k5h3q.freebuff.site/docs/vcr"
+readme = "README.md"
+keywords = ["rustports", "rust", "rails"]
+categories = ["development-tools"]
