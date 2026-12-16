@@ -219,9 +219,23 @@ impl Recorder {
         }
     }
 
-    /// Redact a header name (case-insensitive) in stored requests and responses.
+    /// Redact a header name (case-insensitive) in stored requests and
+    /// responses, including interactions already present in the cassette.
+    /// Incoming requests also have this header removed during matching.
     pub fn filter_header(mut self, name: &str) -> Self {
-        self.filters.push(name.to_string());
+        if !self.is_filtered(name) {
+            self.filters.push(name.to_string());
+        }
+        let filters = self.filters.clone();
+        let is_filtered = |header: &String| {
+            filters
+                .iter()
+                .any(|filter| filter.eq_ignore_ascii_case(header))
+        };
+        for interaction in &mut self.cassette.interactions {
+            interaction.request.headers.retain(|k, _| !is_filtered(k));
+            interaction.response.headers.retain(|k, _| !is_filtered(k));
+        }
         self
     }
 
